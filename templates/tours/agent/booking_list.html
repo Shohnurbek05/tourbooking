@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="page-title mb-3">Manage Bookings</h2>
+
+<div class="section-card mb-4">
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-auto">
+            <label for="status" class="col-form-label">Filter by status:</label>
+        </div>
+        <div class="col-auto">
+            <select id="status" name="status" class="form-select">
+                <option value="">All</option>
+                <option value="PENDING" {% if status_filter == 'PENDING' %}selected{% endif %}>Pending</option>
+                <option value="CONFIRMED" {% if status_filter == 'CONFIRMED' %}selected{% endif %}>Confirmed</option>
+                <option value="CANCELLED" {% if status_filter == 'CANCELLED' %}selected{% endif %}>Cancelled</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Apply</button>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>User</th>
+            <th>Tour</th>
+            <th>Destination</th>
+            <th>People</th>
+            <th>Hotel pref.</th>
+            <th>Airline pref.</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.user.username }}</td>
+            <td>{{ booking.tour_package.title }}</td>
+            <td>{{ booking.tour_package.destination }}</td>
+            <td>{{ booking.number_of_people }}</td>
+            <td>{{ booking.get_hotel_option_display }}</td>
+            <td>{{ booking.get_airline_option_display }}</td>
+            <td>{{ booking.get_status_display }}</td>
+            <td>{{ booking.created_at|date:"Y-m-d H:i" }}</td>
+
+            <td>
+                <div class="d-flex gap-1">
+
+                    
+                    <form method="post"
+                          action="{% url 'agent_booking_update_status' booking.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="CONFIRMED">
+                        <button type="submit"
+                                class="btn btn-sm btn-success"
+                                {% if booking.status == 'CONFIRMED' %}disabled{% endif %}>
+                            Confirm
+                        </button>
+                    </form>
+
+                    
+                    <form method="post"
+                          action="{% url 'agent_booking_update_status' booking.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="PENDING">
+                        <button type="submit"
+                                class="btn btn-sm btn-warning"
+                                {% if booking.status == 'PENDING' %}disabled{% endif %}>
+                            Pending
+                        </button>
+                    </form>
+
+                    
+                    <form method="post"
+                          action="{% url 'agent_booking_update_status' booking.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="CANCELLED">
+                        <button type="submit"
+                                class="btn btn-sm btn-outline-danger"
+                                {% if booking.status == 'CANCELLED' %}disabled{% endif %}>
+                            Cancel
+                        </button>
+                    </form>
+
+                </div>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="10">No bookings found.</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

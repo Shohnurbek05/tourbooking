@@ -1,0 +1,255 @@
+:root {
+    --primary: #2563eb;     /* blue-600 */
+    --primary-dark: #1d4ed8;
+    --primary-soft: #dbeafe;
+    --bg-soft: #0f172a;     /* slate-900 */
+    --bg-page: #020617;
+    --card-bg: #0b1220;
+    --border-subtle: #1e293b;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --danger-soft: #fee2e2;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+    color: var(--text-main);
+}
+
+
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-navbar {
+    background: linear-gradient(90deg, #0f172a, #111827);
+}
+
+
+
+.navbar-brand {
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.navbar-brand span {
+    font-weight: 600;
+}
+
+.nav-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    opacity: 0.85;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    opacity: 1;
+    color: #e5e7eb !important;
+}
+
+.navbar .btn.btn-outline-light {
+    border-color: rgba(248, 250, 252, 0.7);
+}
+
+
+main.container {
+    max-width: 1120px;
+}
+
+.footer {
+    background: #020617;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    color: var(--text-muted);
+}
+
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #f9fafb;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+
+
+.tour-card {
+    border-radius: 1rem;
+    border: 1px solid var(--border-subtle);
+    background: radial-gradient(circle at top, #111827, #020617);
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.85);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tour-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.7);
+    box-shadow: 0 22px 60px rgba(37, 99, 235, 0.45);
+}
+
+.tour-card .card-body {
+    padding: 1.1rem 1rem 1.2rem;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.card-img-top {
+    object-fit: cover;
+    height: 190px;
+}
+
+
+.filter-card {
+    border-radius: 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    backdrop-filter: blur(10px);
+    padding: 1.25rem 1.5rem;
+}
+
+.filter-card label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-color: var(--primary-dark);
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--primary-dark), #1e40af);
+    border-color: #1e40af;
+}
+
+.btn-outline-danger {
+    border-radius: 999px;
+}
+
+
+form .form-control,
+form .form-select,
+input[type="number"],
+input[type="date"],
+textarea {
+    background-color: #020617;
+    border-color: rgba(148, 163, 184, 0.45);
+    color: #e5e7eb;
+}
+
+form .form-control::placeholder {
+    color: #6b7280;
+}
+
+form .form-control:focus,
+form .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.5);
+}
+
+
+.table {
+    --bs-table-bg: rgba(15, 23, 42, 0.9);
+    --bs-table-border-color: rgba(30, 64, 175, 0.6);
+    color: #e5e7eb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.table thead {
+    background: linear-gradient(90deg, #1f2937, #020617);
+    border-bottom: 1px solid rgba(37, 99, 235, 0.6);
+}
+
+.table thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #9ca3af;
+    border-bottom-width: 0;
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: rgba(15, 23, 42, 0.85);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(30, 64, 175, 0.18);
+}
+
+
+
+.alert {
+    border-radius: 999px;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+}
+
+
+.section-card {
+    border-radius: 1rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+.section-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+
+.footer .text-muted {
+    color: #6b7280 !important;
+}
+
+
+
+@media (max-width: 767.98px) {
+    .tour-card .card-img-top {
+        height: 160px;
+    }
+
+    main.container {
+        padding-inline: 1rem;
+    }
+
+    .filter-card {
+        padding: 1rem 1.1rem;
+    }
+}

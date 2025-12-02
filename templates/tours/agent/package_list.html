@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Manage Tour Packages</h2>
+<a href="{% url 'agent_package_create' %}" class="btn btn-primary mb-3">Create New Package</a>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Destination</th>
+        <th>Dates</th>
+        <th>Active</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for package in packages %}
+    <tr>
+        <td>{{ package.title }}</td>
+        <td>{{ package.destination }}</td>
+        <td>{{ package.start_date }} – {{ package.end_date }}</td>
+        <td>{{ package.is_active }}</td>
+        <td>
+            <a href="{% url 'agent_package_update' package.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <a href="{% url 'agent_package_delete' package.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No packages yet.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

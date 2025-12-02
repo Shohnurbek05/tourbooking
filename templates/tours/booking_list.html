@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title mb-3">My Bookings</h2>
+
+<div class="section-card">
+    <table class="table mt-2">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Tour</th>
+            <th>Destination</th>
+            <th>People</th>
+            <th>Hotel pref.</th>
+            <th>Airline pref.</th>
+            <th>Status</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>{{ booking.id }}</td>
+            <td>{{ booking.tour_package.title }}</td>
+            <td>{{ booking.tour_package.destination }}</td>
+            <td>{{ booking.number_of_people }}</td>
+            <td>{{ booking.get_hotel_option_display }}</td>
+            <td>{{ booking.get_airline_option_display }}</td>
+            <td>{{ booking.get_status_display }}</td>
+            <td>${{ booking.total_price }}</td>
+            <td>
+                {% if booking.status != 'CANCELLED' %}
+                <a href="{% url 'booking_cancel' booking.pk %}" class="btn btn-sm btn-outline-danger">
+                    Cancel
+                </a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">You have no bookings.</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
